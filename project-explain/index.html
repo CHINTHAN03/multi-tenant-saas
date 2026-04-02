@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Architecture Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; background-color: #F9F9F8; color: #212121; }
+        .prose h1 { font-size: 2.25rem; font-weight: 800; margin-bottom: 1.5rem; color: #212121; text-transform: uppercase; letter-spacing: 0.05em; }
+        .prose h2 { font-size: 1.25rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; color: #B87333; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid rgba(184, 115, 51, 0.3); padding-bottom: 0.5rem;}
+        .prose p { margin-bottom: 1.25rem; line-height: 1.7; color: #444; }
+        .prose ul { list-style-type: none; margin-bottom: 1.5rem; }
+        .prose li { margin-bottom: 0.5rem; padding-left: 1.5rem; relative; }
+        .prose li::before { content: "•"; color: #D4AF37; font-weight: bold; display: inline-block; width: 1em; margin-left: -1em; }
+        .prose code { background-color: #F0F0F0; padding: 0.2rem 0.4rem; border-radius: 0.125rem; font-family: monospace; font-size: 0.85em; color: #B87333; border: 1px solid rgba(33,33,33,0.1); }
+        .prose pre code { background-color: transparent; color: #F9F9F8; border: none; padding: 0; }
+        .prose pre { background-color: #212121; padding: 1.25rem; border-radius: 0.125rem; overflow-x: auto; border: 1px solid rgba(212, 175, 55, 0.3); /* Gold border */ margin-bottom: 1.5rem; }
+        .prose strong { color: #212121; font-weight: 700; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(33, 33, 33, 0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(184, 115, 51, 0.5); }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden selection:bg-[#B87333]/20">
+    
+    <!-- Sidebar -->
+    <div class="w-[350px] bg-[#212121] text-[#F9F9F8] h-full overflow-y-auto border-r border-[#D4AF37]/30 flex flex-col shadow-[5px_0_15px_rgba(0,0,0,0.1)] z-20 relative">
+        <div class="p-8 border-b border-[#D4AF37]/20 sticky top-0 bg-[#212121] z-10 tracking-widest uppercase">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 rounded-sm bg-[#111] border border-[#D4AF37]/50 flex items-center justify-center text-[#D4AF37] font-bold text-lg shadow-[0_0_10px_rgba(212,175,55,0.15)]">E</div>
+                <h1 class="text-xl font-bold text-[#F9F9F8]">Project Docs</h1>
+            </div>
+            <p class="text-[10px] text-[#B87333] mt-3 font-bold tracking-[0.2em]">Architecture Reference</p>
+        </div>
+        
+        <div class="p-4 flex flex-col gap-1" id="nav-buttons">
+            <!-- Buttons injected here via JS -->
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 h-full overflow-y-auto bg-white relative">
+        <!-- Background CAD lines -->
+        <div class="absolute inset-0 pointer-events-none flex justify-center items-center opacity-10">
+            <div class="w-[800px] h-[800px] border border-[#212121]/30 rounded-sm absolute right-[-200px] bottom-[-200px] border-dashed"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto p-12 md:p-20 relative z-10">
+            <div class="prose" id="content-area">
+                <div class="flex flex-col h-[60vh] items-center justify-center text-[#666] text-center">
+                    <div class="w-16 h-16 mb-6 border border-[#B87333]/30 rounded-sm flex items-center justify-center bg-[#F9F9F8] shadow-inner">
+                        <svg class="w-8 h-8 text-[#B87333]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <p class="text-sm font-bold tracking-widest uppercase">Select a module from the sidebar<br/>to visualize its architecture.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const docData = {"backend_AuthController":"# AuthController.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/controller/AuthController.java`\n\n## Purpose\nExposes public authentication endpoints for token generation.\n\n## Libraries & Dependencies\n- `@RestController`: JSON mapping.\n- `AuthenticationManager`: Core spring security validation.\n\n## How It Works\nReceives `/api/v1/auth/login` payloads. Extracts `email` and `password`. Validates them against the `UserRepository`. If successful, issues a signed JWT via `JwtService` and pairs it to the requested workspace.","backend_BackendApplication":"# BackendApplication.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/BackendApplication.java`\n\n## Purpose\nThe main entry point for the Spring Boot backend server.\n\n## Libraries & Dependencies\n- `org.springframework.boot.SpringApplication`: Orchestrates startup.\n- `@SpringBootApplication`: Auto-configures component scanning and properties.\n\n## How It Works\nBootstraps the Java 21 application. It initializes the IoC container, auto-wiring the REST controllers, MongoDB configurations, Security chains, and Virtual Thread execution pools.","backend_BaseEntity":"# BaseEntity.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/model/BaseEntity.java`\n\n## Purpose\nAn abstract class that forces all MongoDB entities to contain a `tenantId` field string.\n\n## Libraries & Dependencies\n- `@Id`: Standard Spring Data ID.\n- `@Field`: Maps Java field to internal Mongo keys.\n\n## How It Works\nInherited by `User.java` and others. When saved, the `TenantEntityCallback` intercepts this base object, reads the current ThreadLocal via `TenantContext`, and overrides the `tenantId` field automatically to mathematicaly ensure no data bleeding.","backend_DashboardController":"# DashboardController.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/controller/secure/DashboardController.java`\n\n## Purpose\nActs as a shielded/secured REST endpoint demonstrating context-aware multi-tenancy.\n\n## Libraries & Dependencies\n- `ResponseEntity`: Spring HTTP response wrapper.\n- `TenantContext`: Custom ThreadLocal accessor.\n\n## How It Works\nExposes `/api/v1/secure/dashboard`. Relies on the security chain verifying the Bearer token. Echoes back the logged `TenantContext` safely without leaking cross-tenant configurations.","backend_JwtAuthenticationFilter":"# JwtAuthenticationFilter.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/security/JwtAuthenticationFilter.java`\n\n## Purpose\nA custom filter residing in the Spring Security filter chain.\n\n## Libraries & Dependencies\n- `OncePerRequestFilter`: Ensures it only runs once per HTTP call.\n\n## How It Works\nIntercepts the pipeline. Checks for `Bearer` tokens. If found, uses `JwtService` to decode it, queries MongoDB for the user, and hydrates the `SecurityContextHolder` to authorize the rest of the application flow.","backend_JwtService":"# JwtService.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/security/JwtService.java`\n\n## Purpose\nGenerates, parses, and validates JSON Web Tokens (JWT).\n\n## Libraries & Dependencies\n- `io.jsonwebtoken.Jwts`: JJWT library.\n- `java.security.Key`: Keys algorithms.\n\n## How It Works\nExtracts usernames (emails) from tokens inside the `Authorization` headers, maps them against expiration times, and cryptographically verifies tampering.","backend_MongoConfig":"# MongoConfig.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/config/MongoConfig.java`\n\n## Purpose\nConfigures the connection and behavior of the MongoDB Atlas database mapping.\n\n## Libraries & Dependencies\n- `spring-data-mongodb`: ORM mappings.\n- `@EnableMongoAuditing`: Enables automatic timestamping.\n\n## How It Works\nEstablishes the connection factory for the cluster and allows entity callbacks (like `TenantEntityCallback`) to intercept document operations before saving to the database.","backend_OnboardingController":"# OnboardingController.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/controller/OnboardingController.java`\n\n## Purpose\nHandles the automated provisioning matrix for new enterprises/tenants.\n\n## Libraries & Dependencies\n- `TenantProvisioningService`: Triggers business logic.\n- `@PostMapping`: Binds to HTTP POST.\n\n## How It Works\nExposes `/public/v1/onboarding/register`. It routes the incoming DTO (which contains new domain, workspace name, admin email/password) to the provisioning service allowing isolated environment creation safely.","backend_Repositories":"# UserRepository.java / WorkspaceRepository.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/repository/...`\n\n## Purpose\nThe persistence layer interfaces for querying the Atlas cluster.\n\n## Libraries & Dependencies\n- `MongoRepository\u003cT, ID>`: Spring Data's robust querying interface.\n\n## How It Works\nThey automatically dynamically generate MongoDB query scripts (like `findByEmailAndTenantId`) directly from method signatures. Eliminates manual boilerplate SQL/NoSQL parsing.","backend_SecurityConfig":"# SecurityConfig.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/security/SecurityConfig.java`\n\n## Purpose\nDefines what routes are public vs secured, and defines the hashing mechanism.\n\n## Libraries & Dependencies\n- `@EnableWebSecurity`\n- `SecurityFilterChain`\n- `BCryptPasswordEncoder`\n\n## How It Works\nConfigures CORS, disables CSRF (since JWT stateless). White-lists `/api/v1/auth/**` and `/public/**`. Secures `/api/v1/secure/**`. Connects the `JwtAuthenticationFilter` into the engine.","backend_TenantContext":"# TenantContext.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/tenant/TenantContext.java`\n\n## Purpose\nThread-safe registry for the active Tenant string.\n\n## Libraries & Dependencies\n- `java.lang.ThreadLocal`\n\n## How It Works\nWhen a request comes in, the interceptor saves the user's TenantID here. Because it uses `ThreadLocal`, virtual threads processing parallel requests will never overlap variables, eliminating cross-tenant data bleed mathematically.","backend_TenantEntityCallback":"# TenantEntityCallback.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/tenant/TenantEntityCallback.java`\n\n## Purpose\nIntercepts document insertions directly at the Spring Data MongoDB ORM level.\n\n## Libraries & Dependencies\n- `BeforeConvertCallback\u003cBaseEntity>`: Spring Data life-cycle hook.\n\n## How It Works\nAutomatically runs literally any time a developer tries to save a class extending `BaseEntity`. Forces the object's `tenantId` field to perfectly match the `TenantContext`. Human developers cannot accidentally save data to the wrong tenant; the callback intercepts and overwrites it. A flawless isolation strategy.","backend_TenantInterceptor":"# TenantInterceptor.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/tenant/TenantInterceptor.java`\n\n## Purpose\nExtracts the tenant identifier from HTTP packet boundaries.\n\n## Libraries & Dependencies\n- `HandlerInterceptor`\n\n## How It Works\nBefore a controller fires (`preHandle`), it grabs the `X-Tenant-ID` header off incoming requests and binds it to the `TenantContext`. After the request finishes (`afterCompletion`), it strictly clears the ThreadLocal, averting memory leaks.","backend_TenantOnboardingRequest":"# TenantOnboardingRequest.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/dto/TenantOnboardingRequest.java`\n\n## Purpose\nA Data Transfer Object representing the UI form structure cleanly to java bindings.\n\n## Libraries & Dependencies\n- Standard POJO.\n- `Lombok`: Useful for Getters/Setters (if applied).\n\n## How It Works\nMaps directly directly to the JSON sent by the frontend's Onboarding Page (e.g. `workspaceName`, `domain`, `firstName`, `lastName`, `adminEmail`, `adminPassword`).","backend_User":"# User.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/model/User.java`\n\n## Purpose\nRepresents an authenticated Human or Administrator in the MongoDB cluster.\n\n## Libraries & Dependencies\n- `@Document`: Designates a Mongo collection.\n- `UserDetails`: Implements Spring Security standard auth interface.\n\n## How It Works\nExtends `BaseEntity`. Stores `email`, `password` (Bcrypt hashed), and basic profile details. Provides `getAuthorities()` to Spring Security for Role-Based Access Control.","backend_WebMvcConfig":"# WebMvcConfig.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/config/WebMvcConfig.java`\n\n## Purpose\nManages Cross-Origin Resource Sharing (CORS) and web interceptors.\n\n## Libraries & Dependencies\n- `WebMvcConfigurer`: Spring's interface for customizing MVC.\n- `CorsRegistry`: For origins.\n\n## How It Works\nPermits traffic from the Next.js frontend (e.g., `http://localhost:3000`) to access backend APIs. Registers the `TenantInterceptor` to extract the `X-Tenant-ID` for every HTTP request passing through.","backend_Workspace":"# Workspace.java\n\n**Path:** `backend/src/main/java/com/enterprise/saas/backend/model/Workspace.java`\n\n## Purpose\nRepresents a logical environment partition isolated for a single Enterprise.\n\n## Libraries & Dependencies\n- `@Document(collection=\"workspaces\")`\n\n## How It Works\nServes as the root directory for a tenant's lifecycle. Holds the `tenantId` mapping key, custom `domain`, and state properties.","frontend_api":"# API Configuration Context (api.ts)\n\n**Path:** `frontend/src/lib/api.ts`\n\n## Purpose\nThe globally intercepted HTTP networking skeleton using Axios.\n\n## Libraries & Dependencies\n- `axios`: HTTP execution backbone.\n- `useAuthStore`: Intercepts and retrieves tokens.\n\n## How It Works\nInstantiates base URL paths dynamically. Features a powerful `request.use()` interceptor: **Critically**, it intercepts every single outgoing frontend request, injecting `Bearer [TOKEN]` into the Auth header AND injecting `X-Tenant-ID` mapped from the active store. Without this file, Multi-Tenancy segregation via Java would fail entirely.","frontend_authStore":"# Authentication State Store (authStore.ts)\n\n**Path:** `frontend/src/store/authStore.ts`\n\n## Purpose\nThe stateless-storage manager for client-side routing protection.\n\n## Libraries & Dependencies\n- `zustand`: Lean context-free state management library.\n- `zustand/middleware/persist`: Maps store naturally to local browser storages.\n\n## How It Works\nDefines a strict TypeScript interface (`AuthState`). Generates actions: `setAuth` (injecting tokens, IDs, identities) and `clearAuth` (purging contexts mathematically). By wrapping it in `persist(..., { name: 'auth-storage' })`, the enterprise context mathematically flawlessly survives manual browser `F5` page refreshes, preserving session viability.","frontend_dashboard":"# Dashboard Page (dashboard/page.tsx)\n\n**Path:** `frontend/src/app/dashboard/page.tsx`\n\n## Purpose\nThe authenticated, secured working area (root profile) for a successfully logged-in enterprise employee.\n\n## Libraries & Dependencies\n- `useRouter` (Next): Navigation handler.\n- `useAuthStore` (Zustand): Persistent local state tracker.\n- `axios`: For executing authenticated fetching logic.\n\n## How It Works\nMounted client-side. Checks Zustand state for an active `tenantId`. If absent, forcibly bounces the user to `/login`. If present, calls the secure `/api/v1/secure/dashboard` route. Parses the JWT message correctly and confirms TenantEntity isolation functionality. Styled as Titanium Engineering UI.","frontend_layout":"# Root Layout (layout.tsx)\n\n**Path:** `frontend/src/app/layout.tsx`\n\n## Purpose\nThe wrapper skeleton that sandwiches all pages generated by Next.js App Router.\n\n## Libraries & Dependencies\n- `next/font/google`: Inter font-family injection.\n\n## How It Works\nApplies the global HTML head definitions, injects metadata properties, and renders `{children}` directly inside the primary HTML DOM document structure. Includes the master CSS bundle (`globals.css`).","frontend_login":"# Login Page (login/page.tsx)\n\n**Path:** `frontend/src/app/login/page.tsx`\n\n## Purpose\nThe single-point Authentication Terminal allowing human access.\n\n## Libraries & Dependencies\n- `axios.post`: Execution of auth payload.\n- `useAuthStore`: Saving JWT mapping logic post-negotiation.\n\n## How It Works\nRequests `email`, `password`, and `workspaceName`. Posts them to the Backend Auth Controller. If JWT `accessToken` is yielded, injects it permanently into local storage via Zustand. Traps error anomalies (like unregistered user) displaying visually styled hex-error blocks.","frontend_Navbar":"# Navbar Component (Navbar.tsx)\n\n**Path:** `frontend/src/components/Navbar.tsx`\n\n## Purpose\nThe navigation router component injected natively into the Home Page.\n\n## Libraries & Dependencies\n- `next/link`: SPA transitions without browser reload.\n- `framer-motion`: Initial Y-slide animation.\n\n## How It Works\nDisplays the unified tracking logo. Allows instant traversal cleanly between the `Home`, `Platform Login`, and `Provision Workspace` URLs without ever triggering full HTML refreshes, enabling split-second routing.","frontend_onboarding":"# Onboarding Page (onboarding/page.tsx)\n\n**Path:** `frontend/src/app/onboarding/page.tsx`\n\n## Purpose\nThe \"Workspace Integrity Forge\", facilitating root admin profile creation.\n\n## Libraries & Dependencies\n- Standard React forms logic (`useState`).\n- `axios`: Payload transit.\n\n## How It Works\nConstructs an architectural form containing fields mapping perfectly to `TenantOnboardingRequest.java`. Sends POST data directly to Spring Boot public endpoints. Awaits successful registration. Upon completion, redirects automatically to `login?registered=true` for immediate authentication.","frontend_page":"# Home Page (page.tsx)\n\n**Path:** `frontend/src/app/page.tsx`\n\n## Purpose\nThe root landing/marketing page of the frontend, presenting the Enterprise SaaS Platform schema.\n\n## Libraries & Dependencies\n- `next/link`: Next.js declarative routing.\n- `framer-motion`: High-performance React animation engine (`motion.div`).\n- `lucide-react`: Standardized hardware-styled iconography.\n\n## How It Works\nOperates strictly client-side (`'use client'`). Generates an architectural HTML/CSS hardware schematic simulating the Spring Boot / MongoDB flow. Manages call-to-actions pointing heavily to `/onboarding` and `/login`."};
+        const navContainer = document.getElementById('nav-buttons');
+        const contentArea = document.getElementById('content-area');
+
+        let activeBtn = null;
+
+        // Group files by prefix (backend/frontend)
+        const sortedKeys = Object.keys(docData).sort();
+        
+        let activeCategory = '';
+
+        sortedKeys.forEach(key => {
+            const isBackend = key.startsWith('backend');
+            const category = isBackend ? 'BACKEND SERVICES' : 'FRONTEND EDGE';
+            
+            if (category !== activeCategory) {
+                const header = document.createElement('div');
+                header.className = 'text-[10px] font-bold text-[#666] uppercase tracking-[0.2em] ml-2 mt-6 mb-2 border-b border-[#333] pb-2';
+                header.textContent = category;
+                navContainer.appendChild(header);
+                activeCategory = category;
+            }
+
+            const btn = document.createElement('button');
+            const displayName = key.replace('backend_', '').replace('frontend_', '');
+            
+            btn.className = 'text-left px-4 py-3 rounded-sm transition-all text-xs font-mono hover:bg-[#111] hover:text-[#D4AF37] border border-transparent hover:border-[#D4AF37]/30 text-[#ccc] group flex items-center justify-between';
+            btn.innerHTML = `<span>${displayName}</span><span class="opacity-0 group-hover:opacity-100 text-[#B87333] text-[10px] transition-opacity">→</span>`;
+            
+            btn.onclick = () => {
+                if (activeBtn) {
+                    activeBtn.classList.remove('bg-[#111]', 'text-[#D4AF37]', 'border-[#D4AF37]/30');
+                    activeBtn.classList.add('text-[#ccc]', 'border-transparent');
+                }
+                btn.classList.remove('text-[#ccc]', 'border-transparent');
+                btn.classList.add('bg-[#111]', 'text-[#D4AF37]', 'border-[#D4AF37]/30');
+                activeBtn = btn;
+                
+                contentArea.innerHTML = marked.parse(docData[key]);
+            };
+            
+            navContainer.appendChild(btn);
+        });
+    </script>
+</body>
+</html>

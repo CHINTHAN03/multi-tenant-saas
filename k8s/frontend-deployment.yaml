@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: saas-frontend
+  namespace: saas-tenant-workloads
+  labels:
+    app: saas-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: saas-frontend
+  template:
+    metadata:
+      labels:
+        app: saas-frontend
+    spec:
+      containers:
+        - name: saas-frontend
+          image: saas/frontend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: production
+            # Point to backend service
+            - name: NEXT_PUBLIC_API_URL
+              value: "http://saas-backend-service.saas-tenant-workloads.svc.cluster.local:80/api/v1"
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: saas-frontend-service
+  namespace: saas-tenant-workloads
+spec:
+  selector:
+    app: saas-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
